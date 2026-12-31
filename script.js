@@ -35,3 +35,13 @@ if ('IntersectionObserver' in window) {
 
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+const lunaSection = document.querySelector('#lets-talk');
+const lunaLanguages = lunaSection.querySelectorAll('[data-luna]');
+lunaLanguages.forEach(button => button.addEventListener('click', () => {
+  const lang = button.dataset.luna;
+  lunaLanguages.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  lunaSection.querySelectorAll('[data-copy]').forEach(item => {
+    item.hidden = item.dataset.copy !== lang;
+  });
+}));
